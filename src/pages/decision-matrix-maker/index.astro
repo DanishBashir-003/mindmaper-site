@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP_URL } from '../../config';
+import fragment from '../../fragments/decision-matrix-maker.html?raw';
+
+---
+<Base
+  title='Decision Matrix Maker | Mindmaper'
+  description='Decision matrix maker: list options, weigh what matters and see which one wins and how sensitive it is to your weights.'
+  canonicalPath='/decision-matrix-maker/'
+  activeNav={'decision'}
+  noindex={true}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Decision matrix maker', path: '/decision-matrix-maker/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

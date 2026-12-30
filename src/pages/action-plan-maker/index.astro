@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP_URL } from '../../config';
+import fragment from '../../fragments/action-plan-maker.html?raw';
+
+---
+<Base
+  title='Action Plan Maker | Mindmaper'
+  description='Action plan maker: turn a goal or a finished decision into tasks as a checklist, board or timeline.'
+  canonicalPath='/action-plan-maker/'
+  activeNav={'action'}
+  noindex={true}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Action plan maker', path: '/action-plan-maker/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

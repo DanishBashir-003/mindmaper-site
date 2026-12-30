@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP_URL } from '../../config';
+import fragment from '../../fragments/brainstorming-tool.html?raw';
+
+---
+<Base
+  title='Free Online Brainstorming Tool | Mindmaper'
+  description='Free online brainstorming tool: collect ideas first, group them after, then grow them into a mind map.'
+  canonicalPath='/brainstorming-tool/'
+  activeNav={'brainstorming'}
+  noindex={true}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Brainstorming tool', path: '/brainstorming-tool/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

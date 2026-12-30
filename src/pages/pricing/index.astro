@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP_URL } from '../../config';
+import fragment from '../../fragments/pricing.html?raw';
+import endFragment from '../../fragments/pricing-end.html?raw';
+import ContactForm from '../../components/ContactForm.astro';
+---
+<Base
+  title='Pricing | Mindmaper'
+  description='Mindmaper pricing: mind mapping and export are free. Pro adds more AI credits and is on a waitlist.'
+  canonicalPath='/pricing/'
+  activeNav={'pricing'}
+  noindex={false}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Pricing', path: '/pricing/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+  <section class="sec panel" id="waitlist">
+    <div class="wrap page" style="padding-top:0;padding-bottom:0">
+      <div class="head" style="margin-bottom:0"><h2>Join the Pro waitlist</h2><p class="lead">Pro is not on sale yet. Leave your email and we will write when it is.</p></div>
+      <ContactForm kind="waitlist" />
+    </div>
+  </section>
+  <Fragment set:html={endFragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

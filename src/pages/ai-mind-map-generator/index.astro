@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP_URL } from '../../config';
+import fragment from '../../fragments/ai-mind-map-generator.html?raw';
+
+---
+<Base
+  title='AI Mind Map Generator | Mindmaper'
+  description='Type a topic and get a first set of branches to edit, cut and rearrange.'
+  canonicalPath='/ai-mind-map-generator/'
+  activeNav={undefined}
+  noindex={true}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'AI mind map generator', path: '/ai-mind-map-generator/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

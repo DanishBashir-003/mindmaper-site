@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP_URL } from '../../config';
+import fragment from '../../fragments/mind-map-templates.html?raw';
+
+---
+<Base
+  title='Free Mind Map Templates | Mindmaper'
+  description='Free mind map templates for study notes, projects, essays, meetings and SWOT analysis. Each one opens as an editable map.'
+  canonicalPath='/mind-map-templates/'
+  activeNav={'templates'}
+  noindex={true}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Mind map templates', path: '/mind-map-templates/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

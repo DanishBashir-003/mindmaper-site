@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP_URL } from '../../config';
+import fragment from '../../fragments/about.html?raw';
+
+---
+<Base
+  title='About | Mindmaper'
+  description='About Mindmaper, mind mapping software for one person’s thinking.'
+  canonicalPath='/about/'
+  activeNav={undefined}
+  noindex={true}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

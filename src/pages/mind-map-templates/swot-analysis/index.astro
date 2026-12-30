@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { APP_URL } from '../../../config';
+import fragment from '../../../fragments/swot-analysis.html?raw';
+
+---
+<Base
+  title='SWOT Analysis Mind Map Template | Mindmaper'
+  description='SWOT analysis mind map template with four branches for strengths, weaknesses, opportunities and threats.'
+  canonicalPath='/mind-map-templates/swot-analysis/'
+  activeNav={'templates'}
+  noindex={true}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Mind map templates', path: '/mind-map-templates/' },
+    { name: 'SWOT analysis', path: '/mind-map-templates/swot-analysis/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

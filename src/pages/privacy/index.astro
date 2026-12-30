@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP_URL } from '../../config';
+import fragment from '../../fragments/privacy.html?raw';
+
+---
+<Base
+  title='Privacy Policy | Mindmaper'
+  description='Mindmaper privacy policy.'
+  canonicalPath='/privacy/'
+  activeNav={undefined}
+  noindex={true}
+  crumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Privacy policy', path: '/privacy/' }
+  ]}
+>
+  <Fragment set:html={fragment.replaceAll('APP_URL', APP_URL)} />
+</Base>

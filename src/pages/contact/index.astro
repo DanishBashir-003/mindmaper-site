@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+---
+<Base
+  title='Contact | Mindmaper'
+  description="Contact Mindmaper with questions, bugs or ideas."
+  canonicalPath="/contact/"
+  noindex={true}
+  crumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]}
+>
+  <div class="wrap page"><div class="head" style="margin-bottom:0"><h1 style="font-size:52px;max-width:20ch">Contact us</h1><p class="lead">Questions, bugs or ideas: send them here.</p></div><ContactForm kind="contact" /></div>
+</Base>
