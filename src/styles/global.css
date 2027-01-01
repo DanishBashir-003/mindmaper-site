@@ -219,3 +219,148 @@ a{color:#3E2875}a:hover{color:#2C1C57}
   .ribbons.art+.ribbons.art+.herotext{padding-top:140px}
   .hero .herotext h1{font-size:38px}
 }
+
+/* Homepage v2 styles */
+@container (max-width:1360px){.ribbons.l,.ribbons.r{width:220px}}
+.hero .topicform{max-width:620px}
+.hero .topicform input{font-size:16px}
+.shot-caption{text-align:center;font-size:14px;color:#5A5470;margin-top:12px}
+.mm .answer{font-size:20px;color:#2A2147;max-width:62ch;line-height:1.55}
+.mm main p a:not(.btn),.mm main li a:not(.btn){color:#3E2875;text-decoration:underline;text-underline-offset:3px}
+.mm main p a:not(.btn):hover,.mm main li a:not(.btn):hover{color:#2C1C57}
+
+/* History timeline (3 cols) & Decision timeline (5 cols) */
+.timeline-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.timeline-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.tl-item{position:relative;border-top:2px solid #DED8EE;padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.tl-item::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:#3E2875}
+.tl-item h3{font-size:18px;color:#2A2147}
+.tl-item p{font-size:15px;color:#5A5470;line-height:1.55}
+
+/* Buzan 5-card guidelines strip */
+.guideline-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.guideline-grid li{background:#F8F7FC;border:1px solid #E7E2F2;border-radius:14px;padding:18px 16px;font-size:14.5px;line-height:1.5;color:#2A2147;display:flex;flex-direction:column;gap:12px}
+.guideline-grid li::before{content:"";width:28px;height:5px;border-radius:99px;background:var(--gc,#3E2875)}
+
+/* Photosynthesis pill-branch mind map diagram */
+.maptree{padding:8px 0;max-width:980px;margin:0 auto}
+.maptree ul{list-style:none;margin:0;padding:0}
+.maptree>ul>li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 28px}
+.maptree-root{display:inline-flex;align-items:center;justify-content:center;padding:14px 30px;border-radius:999px;background:#3E2875;color:#FFFFFF;font-weight:800;font-size:20px;position:relative;white-space:nowrap}
+.maptree-root::after{content:"";position:absolute;left:100%;top:50%;width:28px;height:3px;background:#C0B8D6;transform:translateY(-50%)}
+.maptree>ul>li>ul{display:flex;flex-direction:column;gap:14px;position:relative;padding-left:24px}
+.maptree>ul>li>ul>li{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.maptree>ul>li>ul>li::before{content:"";position:absolute;left:-24px;top:50%;width:24px;height:3px;background:var(--bc,#3E2875);transform:translateY(-50%)}
+.maptree>ul>li>ul>li::after{content:"";position:absolute;left:-24px;top:-9px;bottom:-9px;width:3px;background:#C0B8D6}
+.maptree>ul>li>ul>li:first-child::after{top:50%}
+.maptree>ul>li>ul>li:last-child::after{bottom:50%}
+.mt-pill{display:inline-flex;align-items:center;padding:8px 16px;min-width:158px;border:2px solid var(--bc,#3E2875);border-radius:10px;background:#FFFFFF;color:#2A2147;font-size:15px;font-weight:700;box-sizing:border-box}
+.mt-leaves{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.mt-leaves span{font-size:14.5px;color:#5A5470;padding-bottom:3px;border-bottom:2px solid var(--bc,#3E2875)}
+.maptree .b1{--bc:#7B5AD6}
+.maptree .b2{--bc:#14868C}
+.maptree .b3{--bc:#C2417F}
+.maptree .b4{--bc:#E4705C}
+.maptree .b5{--bc:#F2B33D}
+
+/* Template 4x2 card grid */
+.tpl-grid{row-gap:24px}
+.tpl-card{display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:1px solid #E7E2F2;border-radius:16px;padding:16px;text-decoration:none;color:#2A2147;transition:border-color .15s ease,transform .15s ease}
+.tpl-card:hover{border-color:#B9AEDB;transform:translateY(-2px);color:#2A2147}
+.tpl-card svg{display:block;width:100%;height:auto;background:#F8F7FC;border-radius:12px}
+.tpl-card h3{font-size:18px;margin-top:2px}
+.tpl-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tpl-tags span{background:#F0ECFA;color:#3E2875;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;line-height:1.4}
+
+/* Layout picker & Export/Import chip band */
+.layout-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lp-card{background:#FFFFFF;border:1px solid #E7E2F2;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.lp-card p{font-size:15px;color:#5A5470;line-height:1.5}
+.lp-card strong{color:#2A2147}
+.export-band{background:#F8F7FC;border:1px solid #E7E2F2;border-radius:18px;padding:28px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 40px;align-items:center}
+.chip-rows{display:flex;flex-direction:column;gap:12px}
+.chip-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip-label{font-size:14px;font-weight:700;color:#2A2147;min-width:58px}
+.chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:8px;background:#FFFFFF;border:1px solid #DED8EE;font-size:13.5px;font-weight:600;color:#2A2147;text-decoration:none}
+a.chip{color:#3E2875;text-decoration:underline;text-underline-offset:2px}
+
+/* Thinking partner illustrative card */
+.partner .frame{background:#FFFFFF}
+.partner-card{background:#FFFFFF;border:1px solid #E7E2F2;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 32px rgba(34,22,63,0.06)}
+.pc-root{align-self:flex-start;background:#3E2875;color:#FFFFFF;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px}
+.pc-kicker{font-size:12.5px;font-weight:700;color:#5A5470;text-transform:uppercase;letter-spacing:.04em}
+.pc-list{display:flex;flex-direction:column;gap:10px;border-left:3px solid #B9AEDB;padding-left:16px}
+.pc-item{border:1px solid #DED8EE;border-radius:10px;padding:10px 14px;font-size:15px;color:#2A2147;background:#FAF9FD}
+.pc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.pc-actions span{border:1px solid #DED8EE;border-radius:8px;padding:4px 12px;font-size:13px;font-weight:600;color:#3E2875;background:#FFFFFF}
+.pc-note{font-size:12.5px;color:#5A5470}
+
+/* Brainstorming stickies, research flow & techniques */
+.sticky-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:100%;max-width:920px;margin:8px auto 0}
+.sticky{aspect-ratio:1 / 0.92;padding:22px 18px;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;line-height:1.3;color:#2A2147;box-shadow:0 10px 24px rgba(34,22,63,0.08);box-sizing:border-box}
+.sticky.s1{background:#FCEAB8;transform:rotate(-2deg)}
+.sticky.s2{background:#C9E9EB;transform:rotate(1.5deg)}
+.sticky.s3{background:#F7D9CD;transform:rotate(-1.5deg)}
+.sticky.s4{background:#DFD5F7;transform:rotate(2deg)}
+.research-flow{background:#F8F7FC;border:1px solid #E7E2F2;border-radius:18px;padding:28px 32px;display:flex;flex-direction:column;gap:22px;max-width:940px;margin:0 auto}
+.research-flow p{text-align:center;max-width:74ch;margin:0 auto;font-size:16px;color:#2A2147}
+.flow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:center}
+.flow-steps span{position:relative;background:#FFFFFF;border:1px solid #DED8EE;border-radius:12px;padding:12px 14px;text-align:center;font-weight:700;font-size:15px;color:#2A2147}
+.flow-steps span:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:16px;height:2px;background:#B9AEDB;transform:translateY(-50%)}
+.tech-card{background:#FFFFFF;border:1px solid #E7E2F2;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.tech-card h3{font-size:18px}
+.tech-card p{font-size:15px;line-height:1.5}
+
+/* Compare table */
+.compare{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #E7E2F2;border-radius:16px;background:#FFFFFF}
+.compare table{min-width:540px}
+.compare th{background:#FFFFFF;font-weight:700;font-size:15px;color:#5A5470}
+.compare tbody tr:last-child td{border-bottom:0}
+.compare .hl-row td{background:#F0ECFA}
+.m-cell{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+
+/* Evidence cards & range chart */
+.evidence-grid{gap:24px;align-items:stretch}
+.ev-card{background:#FFFFFF;border:1px solid #E7E2F2;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.ev-card p{font-size:15.5px;color:#5A5470;line-height:1.6}
+.ev-chart{display:block;width:100%;height:auto;margin-top:auto}
+.ev-takeaway{background:#F0ECFA;border-radius:12px;padding:16px 18px;color:#2A2147!important;font-weight:600;font-size:15px!important;margin-top:auto}
+
+/* Use case top accent bars */
+.uses-accent .use{border-top:4px solid var(--uc,#7B5AD6)}
+
+/* FAQ 2-column split */
+.faq-split{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:start}
+.faq-split h2{font-size:40px;line-height:1.12}
+.faq-split .faq{border-top:1px solid #DED8EE}
+
+@container (max-width:1040px){
+  .timeline-5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .guideline-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .export-band{grid-template-columns:minmax(0,1fr)}
+  .faq-split{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+@container (max-width:760px){
+  .timeline-3,.layout-picker,.sticky-row,.flow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow-steps span:not(:last-child)::after{display:none}
+  .sticky{aspect-ratio:auto;min-height:120px}
+}
+@container (max-width:880px){
+  .ribbons.l,.ribbons.r{top:18px;width:108px;height:185px}
+  .hero .topicform input{font-size:14.5px}
+}
+@container (max-width:640px){
+  .timeline-3,.timeline-5,.guideline-grid,.layout-picker,.sticky-row,.flow-steps{grid-template-columns:minmax(0,1fr)}
+  .sticky{transform:none!important;min-height:0;padding:18px 20px}
+  .export-band,.research-flow{padding:22px 20px}
+  .maptree>ul>li{grid-template-columns:minmax(0,1fr);gap:18px;justify-items:start}
+  .maptree-root::after{left:24px;top:100%;width:3px;height:18px;transform:none}
+  .maptree>ul>li>ul{width:100%;padding-left:42px;box-sizing:border-box}
+  .maptree>ul>li>ul>li{flex-direction:column;align-items:flex-start;gap:6px}
+  .maptree>ul>li>ul>li::before{left:-18px;top:22px;width:18px}
+  .maptree>ul>li>ul>li::after{left:-18px;top:-9px;bottom:-9px}
+  .maptree>ul>li>ul>li:first-child::after{top:-18px}
+  .maptree>ul>li>ul>li:last-child::after{bottom:auto;height:31px}
+  .mt-pill{min-width:0}
+  .faq-split h2{font-size:30px}
+}

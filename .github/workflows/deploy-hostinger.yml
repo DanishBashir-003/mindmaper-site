@@ -1,0 +1,75 @@
+name: Build, SEO Audit & Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+          PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL || 'https://app.mindmaper.com' }}
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT || '' }}
+        run: npm run build
+
+      - name: Mandatory SEO QA Gate
+        run: npm run seo:audit
+
+      - name: Verify critical output files
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
+          test -f dist/.htaccess
+          echo "All critical files verified in dist/"
+
+      - name: Check Hostinger FTP secrets
+        id: check_secrets
+        env:
+          SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          USER: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          PASS: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+        run: |
+          if [ -n "$SERVER" ] && [ -n "$USER" ] && [ -n "$PASS" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Hostinger FTP secrets are not set yet. Build and SEO audit passed; add HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USERNAME, and HOSTINGER_FTP_PASSWORD in repo Settings -> Secrets and variables -> Actions to enable live auto-deploy."
+          fi
+
+      - name: Deploy dist/ to Hostinger via FTPS
+        if: steps.check_secrets.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist/
+          server-dir: ${{ vars.HOSTINGER_DEPLOY_DIR || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**

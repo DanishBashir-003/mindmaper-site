@@ -9,6 +9,7 @@ import { APP_URL, SITE_URL } from '../config';
 
 interface Props {
   title: string;
+  ogTitle?: string;
   description: string;
   canonicalPath?: string;
   activeNav?: 'brainstorming' | 'templates' | 'pricing' | 'decision' | 'action';
@@ -18,7 +19,7 @@ interface Props {
   schemas?: Record<string, unknown>[];
   hideCanonical?: boolean;
 }
-const { title, description, canonicalPath = '/', activeNav, noindex = false, ogType = 'website', crumbs = [], schemas = [], hideCanonical = false } = Astro.props;
+const { title, ogTitle, description, canonicalPath = '/', activeNav, noindex = false, ogType = 'website', crumbs = [], schemas = [], hideCanonical = false } = Astro.props;
 const canonical = SITE_URL + canonicalPath;
 const ogImage = SITE_URL + '/og.png';
 const breadcrumb = crumbs.length
@@ -42,14 +43,14 @@ const allSchemas = [...schemas, ...(breadcrumb ? [breadcrumb] : [])];
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="Mindmaper">
 <meta property="og:type" content={ogType}>
-<meta property="og:title" content={title}>
+<meta property="og:title" content={ogTitle ?? title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={ogImage}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content={title}>
+<meta name="twitter:title" content={ogTitle ?? title}>
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={ogImage}>
 {allSchemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

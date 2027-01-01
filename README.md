@@ -14,4 +14,4 @@ npm run seo:audit
 ## Notes
 - Approved design reference lives in `reference/`; rules live in `AGENTS.md` and `GEMINI.md`.
 - Copy `.env.example` to `.env` to configure `PUBLIC_APP_URL` and `PUBLIC_FORM_ENDPOINT`.
-- Cloudflare Pages setup steps are in `DEPLOY_CLOUDFLARE.md`.
+- Hostinger auto-deploy pathway (GitHub Actions + FTPS + `app.mindmaper.com` DNS) is in `DEPLOY_HOSTINGER.md`. Cloudflare Pages notes remain in `DEPLOY_CLOUDFLARE.md`.

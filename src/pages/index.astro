@@ -3,6 +3,11 @@ import Base from '../layouts/Base.astro';
 import { APP_URL, SITE_URL } from '../config';
 import fragment from '../fragments/index.html?raw';
 
+const pageTitle = 'Free Mind Map Maker & Generator Online | Mindmaper';
+const pageDescription =
+  'Make a mind map online free with Mindmaper. Start from one idea, add branches, use templates and an AI thinking partner, then export. No sign-up to start.';
+const ogTitle = 'Free Online Mind Map Maker | Mindmaper';
+
 const schemas = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Mindmaper', url: SITE_URL, logo: `${SITE_URL}/favicon.svg` },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mindmaper', url: SITE_URL },
@@ -13,14 +18,40 @@ const schemas = [
     url: SITE_URL,
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
-    description: 'Free online mind map maker and brainstorming tool.',
+    description: pageDescription,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: pageTitle,
+    url: `${SITE_URL}/`,
+    description: pageDescription,
+    isPartOf: { '@type': 'WebSite', name: 'Mindmaper', url: SITE_URL },
+    about: {
+      '@type': 'Thing',
+      name: 'Mind map',
+      sameAs: 'https://en.wikipedia.org/wiki/Mind_map',
+    },
+    mentions: [
+      {
+        '@type': 'Person',
+        name: 'Tony Buzan',
+        sameAs: 'https://en.wikipedia.org/wiki/Tony_Buzan',
+      },
+      {
+        '@type': 'Thing',
+        name: 'Brainstorming',
+        sameAs: 'https://en.wikipedia.org/wiki/Brainstorming',
+      },
+    ],
   },
 ];
 ---
 <Base
-  title='Free Online Mind Map Maker and Brainstorming Tool | Mindmaper'
-  description='Free online mind map maker and brainstorming tool. Start a map with no account, work offline, and export to PNG, SVG, PDF or OPML.'
+  title={pageTitle}
+  ogTitle={ogTitle}
+  description={pageDescription}
   canonicalPath='/'
   noindex={false}
   schemas={schemas}
