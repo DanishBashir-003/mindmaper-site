@@ -9,6 +9,7 @@ const connected = FORM_ENDPOINT.length > 0;
   <label class="field">Email<input type="email" name="email" required autocomplete="email" placeholder="name@example.com"></label>
   {kind === 'contact' && <label class="field">Message<textarea name="message" rows="5" required></textarea></label>}
   <input type="hidden" name="form" value={kind}>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
   <button class="btn btn-blue" type="submit" disabled={!connected}>{kind === 'contact' ? 'Send message' : 'Join the waitlist'}</button>
   {!connected && <p class="soft" style="font-size:15px">This form is not connected yet, so nothing can be sent from here. Please check back soon.</p>}
   <p class="soft" style="font-size:15px" role="status" aria-live="polite" data-status></p>
@@ -23,12 +24,21 @@ const connected = FORM_ENDPOINT.length > 0;
       if (!form.reportValidity()) return;
       status.textContent = 'Sending…';
       try {
-        const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-        if (!res.ok) throw new Error(String(res.status));
+        const body = JSON.stringify(Object.fromEntries(new FormData(form).entries()));
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error((data && data.error) || String(res.status));
         status.textContent = 'Thanks, we got it.';
         form.reset();
-      } catch {
-        status.textContent = 'Something went wrong and your message was not sent. Please try again.';
+      } catch (err) {
+        status.textContent =
+          err instanceof Error && err.message && !/^\d+$/.test(err.message)
+            ? err.message
+            : 'Something went wrong and your message was not sent. Please try again.';
       }
     });
   });

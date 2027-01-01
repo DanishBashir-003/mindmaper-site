@@ -37,6 +37,7 @@ a{color:#3E2875}a:hover{color:#2C1C57}
 .mm .herotext .note{font-size:15px}
 .shot{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:16px;background:#F8F7FC;border:1px solid #DED8EE;border-radius:16px;color:#5A5470;font-size:15px;font-weight:600}
 .frame{background:linear-gradient(#F0ECFA,#F0ECFA);border-radius:24px;padding:20px}
+.frame img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #DED8EE}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:#F8F7FC;border-radius:16px;padding:28px 20px}
 .tile p{font-size:16px;color:#5A5470;line-height:1.5}
