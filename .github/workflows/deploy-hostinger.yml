@@ -12,6 +12,8 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -43,6 +45,18 @@ jobs:
           test -f dist/sitemap.xml
           test -f dist/.htaccess
           echo "All critical files verified in dist/"
+
+      - name: Publish built dist/ to live branch (Hostinger Git Auto-Deploy)
+        run: |
+          rm -f dist/_headers dist/_redirects
+          cd dist
+          git init -b live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "deploy: built Astro site from ${{ github.sha }}"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin live:live
 
       - name: Check Hostinger FTP secrets
         id: check_secrets
